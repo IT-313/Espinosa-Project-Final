@@ -1,53 +1,113 @@
+
 // ===============================
-// Pastry Business Website Script
+// SWEET CRUMBS PASTRY SHOP SCRIPT
 // ===============================
 
-// Mobile Navigation
+
+// ===============================
+// MOBILE HAMBURGER NAVIGATION
+// ===============================
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
-if (menuToggle) {
-    menuToggle.addEventListener("click", () => {
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", function () {
+
         navLinks.classList.toggle("active");
+
+        const isOpen = navLinks.classList.contains("active");
+
+        menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
     });
+
+    // Close menu when clicking Home, About, Pastries, Contact
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.innerHTML = "☰";
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
 }
 
-// Sticky Header
+
+// ===============================
+// STICKY HEADER
+// ===============================
+
 const header = document.querySelector("header");
 
 window.addEventListener("scroll", () => {
+
     if (header) {
         header.classList.toggle("sticky", window.scrollY > 50);
     }
+
 });
 
-// Smooth Scrolling
+
+// ===============================
+// SMOOTH SCROLLING
+// ===============================
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
+
     link.addEventListener("click", function (e) {
+
         e.preventDefault();
 
         const target = document.querySelector(this.getAttribute("href"));
 
         if (target) {
+
             target.scrollIntoView({
                 behavior: "smooth"
             });
 
-            navLinks?.classList.remove("active");
         }
+
+        if (navLinks) {
+            navLinks.classList.remove("active");
+        }
+
+        if (menuToggle) {
+            menuToggle.innerHTML = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+
     });
+
 });
 
-// Menu Filter
+
+// ===============================
+// MENU FILTER
+// ===============================
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const menuItems = document.querySelectorAll(".menu-item");
 
 filterButtons.forEach(button => {
+
     button.addEventListener("click", () => {
 
         const filter = button.dataset.filter;
 
         filterButtons.forEach(btn => btn.classList.remove("active"));
+
         button.classList.add("active");
 
         menuItems.forEach(item => {
@@ -56,26 +116,38 @@ filterButtons.forEach(button => {
                 filter === "all" ||
                 item.dataset.category === filter
             ) {
+
                 item.style.display = "block";
+
             } else {
+
                 item.style.display = "none";
+
             }
 
         });
 
     });
+
 });
 
-// Shopping Cart
+
+// ===============================
+// SHOPPING CART
+// ===============================
+
 let cart = [];
 
 const addButtons = document.querySelectorAll(".add-cart");
+
 const cartCount = document.querySelector("#cart-count");
 
 function updateCartCount() {
+
     if (cartCount) {
         cartCount.textContent = cart.length;
     }
+
 }
 
 addButtons.forEach(button => {
@@ -83,9 +155,13 @@ addButtons.forEach(button => {
     button.addEventListener("click", () => {
 
         const product = {
+
             id: button.dataset.id,
+
             name: button.dataset.name,
+
             price: Number(button.dataset.price)
+
         };
 
         cart.push(product);
@@ -93,11 +169,16 @@ addButtons.forEach(button => {
         updateCartCount();
 
         alert(`${product.name} added to cart!`);
+
     });
 
 });
 
-// Newsletter Form
+
+// ===============================
+// NEWSLETTER FORM
+// ===============================
+
 const newsletter = document.querySelector("#newsletter-form");
 
 if (newsletter) {
@@ -109,8 +190,11 @@ if (newsletter) {
         const email = newsletter.querySelector("input").value;
 
         if (!email) {
+
             alert("Please enter your email.");
+
             return;
+
         }
 
         alert(`Thank you for subscribing, ${email}!`);
@@ -121,7 +205,11 @@ if (newsletter) {
 
 }
 
-// Contact Form
+
+// ===============================
+// CONTACT FORM
+// ===============================
+
 const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
@@ -138,24 +226,51 @@ if (contactForm) {
 
 }
 
-// Fade-in Animation
-const observer = new IntersectionObserver(entries => {
 
-    entries.forEach(entry => {
+// ===============================
+// FADE-IN ANIMATION
+// ===============================
 
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
 
     });
 
-});
+    document.querySelectorAll(".hidden").forEach(el => {
 
-document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+        observer.observe(el);
 
-// Current Year
+    });
+
+}
+
+
+// ===============================
+// CURRENT YEAR
+// ===============================
+
 const year = document.querySelector("#year");
 
 if (year) {
+
     year.textContent = new Date().getFullYear();
+
 }
+
+
+// ===============================
+// END OF SCRIPT
+// ===============================

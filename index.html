@@ -9,16 +9,21 @@
 </head>
 <body>
 
-<header>
-    <nav>
-        <h2 class="logo">Sweet Crumbs</h2>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#menu">Pastries</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+
+<nav>
+    <h2 class="logo">Sweet Crumbs</h2>
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Pastries</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
 
     <section class="hero" id="home">
         <div class="hero-text">
@@ -31,10 +36,72 @@
 
 <section class="about" id="about">
     <h2>About Us</h2>
-    <p>
-       "Butter, flour, and a little bit of magic."
-    </p>
+    <p>"Butter, flour, and a little bit of magic."</p>
 </section>
+
+
+  
+<section class="services" id="services">
+    <h2>Our Services</h2>
+    <p class="services-description">
+        Discover the delicious treats and baked goods we offer.
+    </p>
+
+    <div class="services-container">
+
+        <div class="service-card">
+            <div class="service-icon">🎂</div>
+            <h3>Custom Cakes</h3>
+            <p>Beautiful and delicious cakes made specially for birthdays and special occasions.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🥐</div>
+            <h3>Freshly Baked Pastries</h3>
+            <p>Enjoy freshly baked croissants, muffins, danishes, and other sweet pastries.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🍞</div>
+            <h3>Breads & Rolls</h3>
+            <p>Soft, fluffy, and freshly baked breads perfect for breakfast or everyday meals.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🍪</div>
+            <h3>Cookies & Brownies</h3>
+            <p>Delight in homemade cookies and rich, fudgy brownies baked with love.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧁</div>
+            <h3>Cupcakes & Desserts</h3>
+            <p>Sweet cupcakes and delightful desserts for every craving and celebration.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎁</div>
+            <h3>Gift & Dessert Boxes</h3>
+            <p>Thoughtfully arranged boxes of sweet treats, perfect for gifts and surprises.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎉</div>
+            <h3>Event Catering</h3>
+            <p>Delicious baked goods for weddings, birthdays, parties, and other events.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🛍️</div>
+            <h3>Pre-Orders</h3>
+            <p>Order your favorite baked goods in advance for convenient pickup and special occasions.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
 
 <section class="menu" id="menu">
     <h2>Our Best Sellers</h2>
@@ -81,14 +148,26 @@
 </section>
 
 <section class="contact" id="contact">
-    <h2>Visit Us</h2>
-    <p>📍 basubas st </p>
-    <p>📞 (123) 456-7890</p>
-    <p>✉ maris espinosa.com</p>
+    <h2>Contact Us</h2>
 
-    <a href="#" class="btn">Order Now</a>
+    <form class="contact-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
 </section>
 
+<script src="js/script.js"></script>
 <footer>
     <p>© Lamian Sweet Crumbs Pastry Shop | Freshly Baked Every Day</p>
 </footer>
